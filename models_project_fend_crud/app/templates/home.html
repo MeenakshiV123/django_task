@@ -1,0 +1,96 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Registration Form</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(120deg, #74ebd5, #9face6);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .form-container {
+            background: white;
+            padding: 25px 30px;
+            width: 350px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #6c63ff;
+        }
+
+        #btn {
+        cursor: pointer;
+        color: white;
+        background: #4caf50;
+        padding: 10px;
+        width: fit-content;
+        border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="form-container">
+        <h2>Student Form</h2>
+
+        <form>
+            <label>Name</label>
+            <input type="text" name="name" placeholder="Enter your name" required>
+
+            <label>Age</label>
+            <input type="number" name="age" placeholder="Enter your age" required>
+
+            <label>Email</label>
+            <input type="email" name="email" placeholder="Enter your email" required>
+
+            <label>Course</label>
+            <select name="course" required>
+                <option value="">Select Course</option>
+                <option>Python</option>
+                <option>Java</option>
+                <option>JavaScript</option>
+                <option>Django</option>
+            </select>
+
+            <p id="btn">Add student</p>
+        </form>
+
+        <div class="student-list">
+    <h3>Added Students</h3>
+    <ul id="studentList"></ul>
+</div>
+        <div id="result" style="margin-top: 15px; font-weight: bold;"></div>
+    </div>
+    <script src="{% static 'student.js' %}"></script>
+</body>
+</html>
